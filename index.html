@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>EduFlow Pro – Akhil Adapur</title>
+  
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@latest"></script>
+  
+  <style>
+    :root {
+      --primary: #6366f1;
+      --success: #10b981;
+      --bg: #f8fafc;
+      --card: #ffffff;
+      --text-main: #1e293b;
+      --text-muted: #64748b;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Inter', sans-serif; }
+
+    body {
+      background-color: #0f172a;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      overflow: hidden;
+    }
+
+    /* DEVICE FRAME */
+    .iphone {
+      width: 375px;
+      height: 780px;
+      background: var(--bg);
+      border-radius: 40px;
+      border: 10px solid #334155;
+      position: relative;
+      overflow: hidden;
+      box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+    }
+
+    /* ANIMATIONS */
+    @keyframes slideIn {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes pulse {
+      0% { box-shadow: 0 0 0 0 rgba(99, 102, 241, 0.4); }
+      70% { box-shadow: 0 0 0 10px rgba(99, 102, 241, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(99, 102, 241, 0); }
+    }
+
+    .animate-in { animation: slideIn 0.4s cubic-bezier(0.17, 0.67, 0.83, 0.67) forwards; }
+
+    /* CONFETTI PARTICLES */
+    .confetti {
+      position: absolute;
+      width: 10px;
+      height: 10px;
+      background: var(--primary);
+      top: -10px;
+      z-index: 100;
+      border-radius: 2px;
+    }
+
+    .screen-container {
+      height: 100%;
+      overflow-y: auto;
+      scrollbar-width: none;
+      padding-bottom: 80px;
+    }
+
+    .hidden { display: none !important; }
+
+    /* HEADER */
+    .header { padding: 45px 20px 10px; display: flex; justify-content: space-between; align-items: center; }
+    .avatar { width: 45px; height: 45px; border-radius: 12px; background: var(--primary); display: flex; align-items: center; justify-content: center; color: white; font-weight: bold; }
+
+    /* COURSE CARD */
+    .course-card { background: var(--card); border-radius: 24px; margin: 0 20px 20px; overflow: hidden; box-shadow: 0 10px 15px -3px rgba(0,0,0,0.04); }
+    .course-img { height: 160px; background: linear-gradient(135deg, #6366f1 0%, #a855f7 100%); }
+    .course-info { padding: 20px; }
+
+    .btn-primary { 
+      background: var(--primary); color: white; padding: 14px; border-radius: 16px; 
+      font-weight: 600; cursor: pointer; border: none; width: 100%; transition: 0.2s;
+      display: flex; align-items: center; justify-content: center; gap: 8px;
+    }
+    .btn-primary:active { transform: scale(0.96); }
+
+    /* PLAYER */
+    .video-hero { width: 100%; height: 230px; background: #000; position: relative; display: flex; justify-content: center; align-items: center; }
+    .back-nav { position: absolute; top: 20px; left: 20px; background: rgba(255,255,255,0.2); backdrop-filter: blur(8px); padding: 8px; border-radius: 50%; cursor: pointer; z-index: 10; }
+
+    .lesson-item.active { 
+      border: 2px solid var(--primary); 
+      background: #f5f3ff; 
+      animation: pulse 2s infinite;
+    }
+
+    /* NAVBAR */
+    .navbar { position: absolute; bottom: 0; width: 100%; height: 75px; background: rgba(255,255,255,0.9); backdrop-filter: blur(10px); display: flex; justify-content: space-around; align-items: center; border-top: 1px solid rgba(0,0,0,0.05); }
+    .nav-item { color: var(--text-muted); }
+    .nav-item.active { color: var(--primary); }
+  </style>
+</head>
+<body>
+
+  <div class="iphone" id="confetti-container">
+    
+    <div id="homeScreen" class="screen-container">
+      <div class="header">
+        <div class="user-greet">
+          <p style="color: var(--text-muted); font-size: 0.9rem;">Keep it up!</p>
+          <h2 style="color: var(--text-main);">Akhil Adapur</h2>
+        </div>
+        <div class="avatar">AA</div>
+      </div>
+
+      <div style="margin: 20px; padding: 20px; background: #1e293b; border-radius: 24px; color: white;">
+        <p style="opacity: 0.8; font-size: 0.8rem;">Learning Progress</p>
+        <h3 style="margin: 5px 0 15px 0;">85% Completed</h3>
+        <div style="width: 100%; height: 6px; background: rgba(255,255,255,0.2); border-radius: 3px;">
+          <div style="width: 85%; height: 100%; background: var(--primary); border-radius: 3px;"></div>
+        </div>
+      </div>
+
+      <div class="course-card">
+        <div class="course-img"></div>
+        <div class="course-info">
+          <h3 style="margin-bottom:15px;">Advanced UI/UX Design</h3>
+          <button class="btn-primary" onclick="showPlayer()">
+            <i data-lucide="play" size="18" fill="white"></i> Continue Learning
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <div id="playerScreen" class="screen-container hidden">
+      <div class="video-hero">
+        <div class="back-nav" onclick="showHome()">
+          <i data-lucide="chevron-left" color="white"></i>
+        </div>
+        <i data-lucide="play-circle" size="50" color="white"></i>
+      </div>
+
+      <div style="padding: 20px;">
+        <h2 style="font-size: 1.2rem;">04. Transition Physics</h2>
+        <p style="font-size: 0.85rem; color: var(--text-muted); margin-bottom: 25px;">Unit 2 • 12 mins remaining</p>
+        
+        <div class="lesson-item active" style="padding:15px; border-radius:18px; margin-bottom: 20px;">
+           <div style="display:flex; justify-content:space-between; align-items:center;">
+              <div>
+                 <p style="font-size:0.9rem; font-weight:600;">Current Lesson</p>
+                 <p style="font-size:0.75rem; color:var(--primary);">Physics & Easing</p>
+              </div>
+              <i data-lucide="loader-2" class="spin" size="18" color="#6366f1"></i>
+           </div>
+        </div>
+
+        <button class="btn-primary" style="background: var(--success);" onclick="triggerSuccess()">
+          <i data-lucide="check-circle" size="18"></i> Complete Lesson
+        </button>
+      </div>
+    </div>
+
+    <div class="navbar" id="mainNav">
+      <div class="nav-item active"><i data-lucide="home"></i></div>
+      <div class="nav-item"><i data-lucide="award"></i></div>
+      <div class="nav-item"><i data-lucide="user"></i></div>
+    </div>
+
+  </div>
+
+  <script>
+    lucide.createIcons();
+
+    function showPlayer() {
+      document.getElementById('homeScreen').classList.add('hidden');
+      document.getElementById('mainNav').classList.add('hidden');
+      const player = document.getElementById('playerScreen');
+      player.classList.remove('hidden');
+      player.classList.add('animate-in');
+    }
+
+    function showHome() {
+      document.getElementById('playerScreen').classList.add('hidden');
+      document.getElementById('homeScreen').classList.remove('hidden');
+      document.getElementById('mainNav').classList.remove('hidden');
+    }
+
+    function triggerSuccess() {
+      // Confetti Animation
+      const container = document.getElementById('confetti-container');
+      for (let i = 0; i < 30; i++) {
+        const confetti = document.createElement('div');
+        confetti.className = 'confetti';
+        confetti.style.left = Math.random() * 100 + '%';
+        confetti.style.backgroundColor = ['#6366f1', '#10b981', '#f59e0b'][Math.floor(Math.random() * 3)];
+        confetti.style.transform = `rotate(${Math.random() * 360}deg)`;
+        container.appendChild(confetti);
+
+        const animation = confetti.animate([
+          { top: '-10px', opacity: 1 },
+          { top: '100%', opacity: 0 }
+        ], {
+          duration: Math.random() * 1000 + 1000,
+          easing: 'cubic-bezier(0, .9, .6, 1)'
+        });
+
+        animation.onfinish = () => confetti.remove();
+      }
+      
+      alert("Congratulations Akhil! Lesson Completed! 🎉");
+      showHome();
+    }
+  </script>
+
+  <style>
+    .spin { animation: rotation 2s infinite linear; }
+    @keyframes rotation { from { transform: rotate(0deg); } to { transform: rotate(359deg); } }
+  </style>
+</body>
+</html>
